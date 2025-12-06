@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARKX MOVIES ZONE | Premium Streaming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #e94560;
+            --text-color: #f1f1f1;
+            --card-color: #0f3460;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --dark-bg: #0c0c1d;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 20, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(to right, var(--accent-color), #ff7b00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+            font-size: 28px;
+        }
+
+        .menu-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background-color: rgba(233, 69, 96, 0.2);
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background-color: var(--primary-color);
+            z-index: 2000;
+            transition: left 0.4s ease;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.7);
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .close-menu {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: rgba(233, 69, 96, 0.1);
+            border-left-color: var(--accent-color);
+        }
+
+        .sidebar-menu i {
+            width: 25px;
+            margin-right: 10px;
+        }
+
+        .admin-option {
+            color: var(--warning-color);
+            font-weight: bold;
+        }
+
+        /* Overlay for sidebar */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1500;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Main Content */
+        main {
+            padding: 30px 0;
+            min-height: calc(100vh - 150px);
+        }
+
+        /* Login/Splash Screen */
+        .splash-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(15, 52, 96, 0.9));
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .splash-screen h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-color), #ff7b00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .splash-screen p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            max-width: 700px;
+            color: #ccc;
+        }
+
+        .payment-requirement {
+            background-color: rgba(233, 69, 96, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .payment-requirement h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .price-tag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: inline-block;
+            margin: 10px 0;
+            box-shadow: 0 4px 10px rgba(233, 69, 96, 0.4);
+        }
+
+        .accept-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .accept-btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+        }
+
+        .whatsapp-pay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: rgba(37, 211, 102, 0.1);
+            border-radius: 10px;
+            border: 1px solid #25d366;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .whatsapp-pay i {
+            color: #25d366;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-btn {
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1da851;
+            transform: translateY(-3px);
+        }
+
+        .token-input {
+            margin: 20px 0;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .token-input input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--card-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .continue-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .continue-btn:hover {
+            background-color: #d43a55;
+        }
+
+        /* Movies Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--card-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .search-container button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: #d43a55;
+        }
+
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category-btn {
+            background-color: var(--card-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--accent-color);
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .movie-card {
+            background-color: var(--card-color);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-color);
+        }
+
+        .movie-poster {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .view-btn {
+            background-color: rgba(233, 69, 96, 0.2);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .view-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 800px;
+            background-color: var(--primary-color);
+            border-radius: 15px;
+            padding: 30px;
+            z-index: 2500;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--warning-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-header h3 {
+            color: var(--warning-color);
+            font-size: 1.5rem;
+        }
+
+        .close-admin {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            color: var(--warning-color);
+            border-bottom-color: var(--warning-color);
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .admin-password-section {
+            margin-bottom: 20px;
+        }
+
+        .admin-password input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--warning-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .admin-login-btn {
+            background-color: var(--warning-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .admin-login-btn:hover {
+            background-color: #e67e22;
+        }
+
+        /* Movie Management */
+        .movie-form {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--warning-color);
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .publish-btn, .save-btn, .delete-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .publish-btn {
+            background-color: var(--success-color);
+            color: white;
+            flex: 2;
+        }
+
+        .save-btn {
+            background-color: var(--warning-color);
+            color: white;
+            flex: 1;
+        }
+
+        .delete-btn {
+            background-color: var(--accent-color);
+            color: white;
+            flex: 1;
+        }
+
+        .publish-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .save-btn:hover {
+            background-color: #e67e22;
+        }
+
+        .delete-btn:hover {
+            background-color: #d43a55;
+        }
+
+        .admin-movies-list {
+            margin-top: 30px;
+        }
+
+        .admin-movie-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .admin-movie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .movie-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-published {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+
+        .status-draft {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning-color);
+        }
+
+        .admin-movie-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .edit-btn, .admin-delete-btn, .admin-publish-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .edit-btn {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+
+        .admin-publish-btn {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+
+        .admin-delete-btn {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .edit-btn:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .admin-publish-btn:hover {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .admin-delete-btn:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            padding: 25px 0;
+            text-align: center;
+            border-top: 2px solid var(--accent-color);
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .error-message {
+            color: var(--accent-color);
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success-message {
+            color: var(--success-color);
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .movie-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+        }
+
+        .movie-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 900px;
+            background-color: var(--primary-color);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(233, 69, 96, 0.1);
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+            
+            .splash-screen h2 {
+                font-size: 2rem;
+            }
+            
+            .admin-panel {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>DARKX MOVIES ZONE</h1>
+            </div>
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#"><i class="fas fa-fire"></i> Trending</a></li>
+            <li><a href="#"><i class="fas fa-clock"></i> Recently Added</a></li>
+            <li><a href="#"><i class="fas fa-heart"></i> Favorites</a></li>
+            <li><a href="#"><i class="fas fa-tv"></i> TV Series</a></li>
+            <li><a href="#"><i class="fas fa-film"></i> Movies</a></li>
+            <li><a href="#" id="adminOption" class="admin-option"><i class="fas fa-user-shield"></i> Admin Only</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay for sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Splash/Login Screen -->
+        <section class="splash-screen" id="splashScreen">
+            <h2>Welcome to DARKX MOVIES ZONE</h2>
+            <p>Experience the ultimate premium movie streaming service with thousands of movies and TV series in HD quality. Our library is updated daily with the latest releases and timeless classics.</p>
+            
+            <div class="payment-requirement">
+                <h3>Access Requirement</h3>
+                <p>To unlock unlimited access to our premium content, a one-time payment is required.</p>
+                <div class="price-tag">Tsh 1000 Only</div>
+                <p>After payment, you will receive a secret token to activate your account.</p>
+            </div>
+            
+            <button class="accept-btn" id="acceptBtn">I ACCEPT & PROCEED TO PAY</button>
+            
+            <div class="whatsapp-pay hidden" id="whatsappPay">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Complete Payment via WhatsApp</h3>
+                <p>Click the button below to send payment request via WhatsApp</p>
+                <button class="whatsapp-btn" id="whatsappBtn">
+                    <i class="fab fa-whatsapp"></i> Pay Tsh 1000 via WhatsApp
+                </button>
+                <p>After payment, you will receive your activation token</p>
+            </div>
+            
+            <div class="token-input hidden" id="tokenInput">
+                <h3>Enter Your Activation Token</h3>
+                <input type="text" id="tokenField" placeholder="Enter token received after payment">
+                <p class="error-message hidden" id="tokenError">Invalid token. Please check and try again.</p>
+                <button class="continue-btn" id="continueBtn">CONTINUE TO MOVIES ZONE</button>
+            </div>
+        </section>
+        
+        <!-- Movies Dashboard (Hidden Initially) -->
+        <section class="dashboard" id="dashboard">
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search movies...">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="action">Action</button>
+                    <button class="category-btn" data-category="drama">Drama</button>
+                    <button class="category-btn" data-category="comedy">Comedy</button>
+                    <button class="category-btn" data-category="horror">Horror</button>
+                    <button class="category-btn" data-category="sci-fi">Sci-Fi</button>
+                    <button class="category-btn" data-category="thriller">Thriller</button>
+                </div>
+            </div>
+            
+            <div class="movies-grid" id="moviesGrid">
+                <!-- Movies will be dynamically added here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Panel Modal -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h3><i class="fas fa-user-shield"></i> Admin Panel - Movie Management</h3>
+            <button class="close-admin" id="closeAdmin">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="login">Login</button>
+            <button class="admin-tab" data-tab="add-movie">Add New Movie</button>
+            <button class="admin-tab" data-tab="manage-movies">Manage Movies</button>
+        </div>
+        
+        <!-- Admin Login Tab -->
+        <div class="admin-content active" id="loginTab">
+            <div class="admin-password-section">
+                <input type="password" id="adminPassword" placeholder="Enter admin password">
+                <p class="error-message hidden" id="adminError">Incorrect password. Please try again.</p>
+                <button class="admin-login-btn" id="adminLoginBtn">ACCESS ADMIN PANEL</button>
+            </div>
+        </div>
+        
+        <!-- Add Movie Tab -->
+        <div class="admin-content" id="addMovieTab">
+            <div class="movie-form">
+                <div class="form-group">
+                    <label for="movieTitle">Movie Title *</label>
+                    <input type="text" id="movieTitle" placeholder="Enter movie title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="movieYear">Release Year *</label>
+                    <input type="number" id="movieYear" placeholder="e.g., 2023" min="1900" max="2030">
+                </div>
+                
+                <div class="form-group">
+                    <label for="movieCategory">Category *</label>
+                    <select id="movieCategory">
+                        <option value="action">Action</option>
+                        <option value="drama">Drama</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="horror">Horror</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                        <option value="thriller">Thriller</option>
+                        <option value="romance">Romance</option>
+                        <option value="animation">Animation</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movieRating">Rating (1-10)</label>
+                    <input type="number" id="movieRating" placeholder="e.g., 8.5" min="1" max="10" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="movieDuration">Duration</label>
+                    <input type="text" id="movieDuration" placeholder="e.g., 2h 15m">
+                </div>
+                
+                <div class="form-group">
+                    <label for="movieLink">Watch Link *</label>
+                    <input type="url" id="movieLink" placeholder="https://example.com/movie">
+                </div>
+                
+                <div class="form-group">
+                    <label for="movieDescription">Description *</label>
+                    <textarea id="movieDescription" placeholder="Enter movie description"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="publish-btn" id="publishMovieBtn">
+                        <i class="fas fa-upload"></i> Publish Movie
+                    </button>
+                    <button class="save-btn" id="saveDraftBtn">
+                        <i class="fas fa-save"></i> Save as Draft
+                    </button>
+                </div>
+                
+                <p class="success-message hidden" id="movieSuccess">Movie saved successfully!</p>
+                <p class="error-message hidden" id="movieError">Please fill all required fields!</p>
+            </div>
+        </div>
+        
+        <!-- Manage Movies Tab -->
+        <div class="admin-content" id="manageMoviesTab">
+            <div class="admin-movies-list" id="adminMoviesList">
+                <!-- Admin movie list will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Details Modal -->
+    <div class="movie-modal" id="movieModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Movie Title</h2>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Movie details will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DARKX MOVIES ZONE. All rights reserved. | Premium Streaming Service</p>
+            <p>This is a demonstration website for educational purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Application Data
+        let MOVIES = [
+            { id: 1, title: "The Dark Knight", year: 2008, category: "action", rating: 9.0, duration: "2h 32m", description: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.", link: "https://example.com/darkknight", published: true },
+            { id: 2, title: "Inception", year: 2010, category: "sci-fi", rating: 8.8, duration: "2h 28m", description: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.", link: "https://example.com/inception", published: true },
+            { id: 3, title: "Parasite", year: 2019, category: "drama", rating: 8.6, duration: "2h 12m", description: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.", link: "https://example.com/parasite", published: true },
+            { id: 4, title: "John Wick 4", year: 2023, category: "action", rating: 8.5, duration: "2h 49m", description: "John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe.", link: "https://example.com/johnwick4", published: true },
+            { id: 5, title: "Get Out", year: 2017, category: "horror", rating: 7.7, duration: "1h 44m", description: "A young African-American visits his white girlfriend's parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point.", link: "https://example.com/getout", published: false },
+            { id: 6, title: "Avengers: Endgame", year: 2019, category: "action", rating: 8.4, duration: "3h 2m", description: "After the devastating events of Infinity War, the Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.", link: "https://example.com/endgame", published: true }
+        ];
+
+        // App Configuration
+        const APP_CONFIG = {
+            ADMIN_PASSWORD: "DARKX2025",
+            SECRET_TOKEN: "DarkX-Official2025",
+            WHATSAPP_NUMBER: "255775710774",
+            WHATSAPP_MESSAGE: "hey DARKX need pay 1k for MoVIES ZONE🔥🔥"
+        };
+
+        // DOM Elements
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const adminOption = document.getElementById('adminOption');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const adminPassword = document.getElementById('adminPassword');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminError = document.getElementById('adminError');
+        const acceptBtn = document.getElementById('acceptBtn');
+        const whatsappPay = document.getElementById('whatsappPay');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const tokenInput = document.getElementById('tokenInput');
+        const tokenField = document.getElementById('tokenField');
+        const tokenError = document.getElementById('tokenError');
+        const continueBtn = document.getElementById('continueBtn');
+        const splashScreen = document.getElementById('splashScreen');
+        const dashboard = document.getElementById('dashboard');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const moviesGrid = document.getElementById('moviesGrid');
+        const movieModal = document.getElementById('movieModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        
+        // Admin elements
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const adminContents = document.querySelectorAll('.admin-content');
+        const movieTitle = document.getElementById('movieTitle');
+        const movieYear = document.getElementById('movieYear');
+        const movieCategory = document.getElementById('movieCategory');
+        const movieRating = document.getElementById('movieRating');
+        const movieDuration = document.getElementById('movieDuration');
+        const movieLink = document.getElementById('movieLink');
+        const movieDescription = document.getElementById('movieDescription');
+        const publishMovieBtn = document.getElementById('publishMovieBtn');
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        const movieSuccess = document.getElementById('movieSuccess');
+        const movieError = document.getElementById('movieError');
+        const adminMoviesList = document.getElementById('adminMoviesList');
+
+        // Application State
+        let currentCategory = 'all';
+        let currentMovies = [...MOVIES];
+        let isAdminLoggedIn = false;
+        let currentEditMovieId = null;
+
+        // Initialize the app
+        function initApp() {
+            // Check if user already has access
+            const hasAccess = localStorage.getItem('darkx-access');
+            if (hasAccess === 'granted') {
+                splashScreen.classList.add('hidden');
+                dashboard.classList.remove('dashboard');
+                dashboard.style.display = 'block';
+                renderMovies(getPublishedMovies());
+            }
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Menu toggle
+            menuBtn.addEventListener('click', openSidebar);
+            closeMenu.addEventListener('click', closeSidebar);
+            overlay.addEventListener('click', closeSidebar);
+            
+            // Admin panel
+            adminOption.addEventListener('click', openAdminPanel);
+            closeAdmin.addEventListener('click', closeAdminPanel);
+            adminLoginBtn.addEventListener('click', checkAdminPassword);
+            
+            // Admin tabs
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab;
+                    switchAdminTab(tabId);
+                });
+            });
+            
+            // Movie management
+            publishMovieBtn.addEventListener('click', saveMovie.bind(null, true));
+            saveDraftBtn.addEventListener('click', saveMovie.bind(null, false));
+            
+            // Payment flow
+            acceptBtn.addEventListener('click', showWhatsappPay);
+            whatsappBtn.addEventListener('click', openWhatsapp);
+            continueBtn.addEventListener('click', checkToken);
+            
+            // Movies dashboard
+            searchBtn.addEventListener('click', searchMovies);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') searchMovies();
+            });
+            
+            // Category filter
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    filterMovies();
+                });
+            });
+            
+            // Movie modal
+            closeModal.addEventListener('click', () => {
+                movieModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            movieModal.addEventListener('click', (e) => {
+                if (e.target === movieModal) {
+                    movieModal.classList.remove('active');
+                }
+            });
+        }
+
+        // Get only published movies
+        function getPublishedMovies() {
+            return MOVIES.filter(movie => movie.published === true);
+        }
+
+        // Sidebar functions
+        function openSidebar() {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // Admin panel functions
+        function openAdminPanel(e) {
+            e.preventDefault();
+            closeSidebar();
+            adminPanel.classList.add('active');
+            adminPassword.value = '';
+            adminError.classList.add('hidden');
+            
+            // Reset to login tab if not logged in
+            if (!isAdminLoggedIn) {
+                switchAdminTab('login');
+            } else {
+                switchAdminTab('add-movie');
+                loadAdminMovies();
+            }
+        }
+
+        function closeAdminPanel() {
+            adminPanel.classList.remove('active');
+            resetMovieForm();
+        }
+
+        function checkAdminPassword() {
+            if (adminPassword.value === APP_CONFIG.ADMIN_PASSWORD) {
+                adminError.classList.add('hidden');
+                isAdminLoggedIn = true;
+                switchAdminTab('add-movie');
+                loadAdminMovies();
+            } else {
+                adminError.classList.remove('hidden');
+            }
+        }
+
+        function switchAdminTab(tabId) {
+            // Update tabs
+            adminTabs.forEach(tab => {
+                if (tab.dataset.tab === tabId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Update content
+            adminContents.forEach(content => {
+                if (content.id === `${tabId}Tab`) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            
+            // Load data for manage movies tab
+            if (tabId === 'manage-movies' && isAdminLoggedIn) {
+                loadAdminMovies();
+            }
+        }
+
+        // Movie management functions
+        function saveMovie(publish) {
+            // Validate required fields
+            if (!movieTitle.value || !movieYear.value || !movieCategory.value || !movieLink.value || !movieDescription.value) {
+                movieError.classList.remove('hidden');
+                movieSuccess.classList.add('hidden');
+                return;
+            }
+            
+            movieError.classList.add('hidden');
+            
+            // Create movie object
+            const movie = {
+                id: currentEditMovieId || Date.now(), // Use existing ID or generate new one
+                title: movieTitle.value,
+                year: parseInt(movieYear.value),
+                category: movieCategory.value,
+                rating: movieRating.value ? parseFloat(movieRating.value) : 7.0,
+                duration: movieDuration.value || "2h 0m",
+                link: movieLink.value,
+                description: movieDescription.value,
+                published: publish
+            };
+            
+            // Add or update movie
+            if (currentEditMovieId) {
+                // Update existing movie
+                const index = MOVIES.findIndex(m => m.id === currentEditMovieId);
+                if (index !== -1) {
+                    MOVIES[index] = movie;
+                }
+            } else {
+                // Add new movie
+                MOVIES.push(movie);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('darkx-movies', JSON.stringify(MOVIES));
+            
+            // Update UI
+            movieSuccess.classList.remove('hidden');
+            movieSuccess.textContent = `Movie ${publish ? 'published' : 'saved as draft'} successfully!`;
+            
+            // Reset form
+            resetMovieForm();
+            
+            // Reload movies in admin panel
+            loadAdminMovies();
+            
+            // Update main dashboard if movie is published
+            if (publish) {
+                renderMovies(getPublishedMovies());
+            }
+            
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                movieSuccess.classList.add('hidden');
+            }, 3000);
+        }
+
+        function resetMovieForm() {
+            movieTitle.value = '';
+            movieYear.value = '';
+            movieCategory.value = 'action';
+            movieRating.value = '';
+            movieDuration.value = '';
+            movieLink.value = '';
+            movieDescription.value = '';
+            currentEditMovieId = null;
+            publishMovieBtn.innerHTML = '<i class="fas fa-upload"></i> Publish Movie';
+            saveDraftBtn.innerHTML = '<i class="fas fa-save"></i> Save as Draft';
+        }
+
+        function loadAdminMovies() {
+            adminMoviesList.innerHTML = '';
+            
+            if (MOVIES.length === 0) {
+                adminMoviesList.innerHTML = '<p style="text-align:center; color:#aaa;">No movies added yet.</p>';
+                return;
+            }
+            
+            // Sort movies by ID (newest first)
+            const sortedMovies = [...MOVIES].sort((a, b) => b.id - a.id);
+            
+            sortedMovies.forEach(movie => {
+                const movieItem = document.createElement('div');
+                movieItem.className = 'admin-movie-item';
+                movieItem.innerHTML = `
+                    <div class="admin-movie-header">
+                        <h4>${movie.title} (${movie.year})</h4>
+                        <span class="movie-status ${movie.published ? 'status-published' : 'status-draft'}">
+                            ${movie.published ? 'PUBLISHED' : 'DRAFT'}
+                        </span>
+                    </div>
+                    <p style="color:#aaa; margin-bottom:10px; font-size:0.9rem;">${movie.description.substring(0, 100)}...</p>
+                    <div class="admin-movie-actions">
+                        <button class="edit-btn" data-id="${movie.id}">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="admin-publish-btn" data-id="${movie.id}" data-action="${movie.published ? 'unpublish' : 'publish'}">
+                            <i class="fas ${movie.published ? 'fa-eye-slash' : 'fa-upload'}"></i> ${movie.published ? 'Unpublish' : 'Publish'}
+                        </button>
+                        <button class="admin-delete-btn" data-id="${movie.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                adminMoviesList.appendChild(movieItem);
+            });
+            
+            // Add event listeners to admin buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const movieId = parseInt(e.target.closest('button').dataset.id);
+                    editMovie(movieId);
+                });
+            });
+            
+            document.querySelectorAll('.admin-publish-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const movieId = parseInt(e.target.closest('button').dataset.id);
+                    const action = e.target.closest('button').dataset.action;
+                    togglePublishMovie(movieId, action === 'publish');
+                });
+            });
+            
+            document.querySelectorAll('.admin-delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const movieId = parseInt(e.target.closest('button').dataset.id);
+                    deleteMovie(movieId);
+                });
+            });
+        }
+
+        function editMovie(movieId) {
+            const movie = MOVIES.find(m => m.id === movieId);
+            if (!movie) return;
+            
+            // Fill form with movie data
+            movieTitle.value = movie.title;
+            movieYear.value = movie.year;
+            movieCategory.value = movie.category;
+            movieRating.value = movie.rating;
+            movieDuration.value = movie.duration;
+            movieLink.value = movie.link;
+            movieDescription.value = movie.description;
+            currentEditMovieId = movie.id;
+            
+            // Update button text
+            publishMovieBtn.innerHTML = `<i class="fas fa-upload"></i> Update & ${movie.published ? 'Publish' : 'Save as Draft'}`;
+            saveDraftBtn.innerHTML = `<i class="fas fa-save"></i> Update as ${movie.published ? 'Draft' : 'Draft'}`;
+            
+            // Switch to add movie tab
+            switchAdminTab('add-movie');
+        }
+
+        function togglePublishMovie(movieId, publish) {
+            const index = MOVIES.findIndex(m => m.id === movieId);
+            if (index !== -1) {
+                MOVIES[index].published = publish;
+                localStorage.setItem('darkx-movies', JSON.stringify(MOVIES));
+                loadAdminMovies();
+                renderMovies(getPublishedMovies());
+            }
+        }
+
+        function deleteMovie(movieId) {
+            if (confirm('Are you sure you want to delete this movie?')) {
+                MOVIES = MOVIES.filter(m => m.id !== movieId);
+                localStorage.setItem('darkx-movies', JSON.stringify(MOVIES));
+                loadAdminMovies();
+                renderMovies(getPublishedMovies());
+            }
+        }
+
+        // Payment flow functions
+        function showWhatsappPay() {
+            acceptBtn.classList.add('hidden');
+            whatsappPay.classList.remove('hidden');
+        }
+
+        function openWhatsapp() {
+            const url = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(APP_CONFIG.WHATSAPP_MESSAGE)}`;
+            window.open(url, '_blank');
+            whatsappPay.classList.add('hidden');
+            tokenInput.classList.remove('hidden');
+        }
+
+        function checkToken() {
+            if (tokenField.value === APP_CONFIG.SECRET_TOKEN) {
+                tokenError.classList.add('hidden');
+                localStorage.setItem('darkx-access', 'granted');
+                splashScreen.classList.add('hidden');
+                dashboard.classList.remove('dashboard');
+                dashboard.style.display = 'block';
+                renderMovies(getPublishedMovies());
+            } else {
+                tokenError.classList.remove('hidden');
+            }
+        }
+
+        // Movies functions
+        function renderMovies(movies) {
+            moviesGrid.innerHTML = '';
+            
+            if (movies.length === 0) {
+                moviesGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; font-size:1.2rem; color:#aaa;">No movies found.</p>';
+                return;
+            }
+            
+            movies.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                movieCard.innerHTML = `
+                    <img src="https://picsum.photos/300/400?random=${movie.id}" alt="${movie.title}" class="movie-poster">
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-meta">
+                            <span>${movie.year}</span>
+                            <span>⭐ ${movie.rating}</span>
+                        </div>
+                        <button class="view-btn" data-id="${movie.id}">View & Watch</button>
+                    </div>
+                `;
+                moviesGrid.appendChild(movieCard);
+            });
+            
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const movieId = parseInt(e.target.dataset.id);
+                    const movie = MOVIES.find(m => m.id === movieId);
+                    openMovieModal(movie);
+                });
+            });
+        }
+
+        function filterMovies() {
+            if (currentCategory === 'all') {
+                currentMovies = getPublishedMovies();
+            } else {
+                currentMovies = getPublishedMovies().filter(movie => movie.category === currentCategory);
+            }
+            renderMovies(currentMovies);
+        }
+
+        function searchMovies() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                filterMovies();
+                return;
+            }
+            
+            currentMovies = getPublishedMovies().filter(movie => 
+                movie.title.toLowerCase().includes(searchTerm) ||
+                movie.description.toLowerCase().includes(searchTerm)
+            );
+            
+            renderMovies(currentMovies);
+        }
+
+        function openMovieModal(movie) {
+            modalTitle.textContent = movie.title;
+            
+            modalBody.innerHTML = `
+                <div>
+                    <img src="https://picsum.photos/400/500?random=${movie.id}" alt="${movie.title}" style="width:100%; border-radius:10px;">
+                </div>
+                <div>
+                    <h3>${movie.title} (${movie.year})</h3>
+                    <div style="display:flex; gap:20px; margin:15px 0; flex-wrap:wrap;">
+                        <span><strong>Rating:</strong> ⭐ ${movie.rating}/10</span>
+                        <span><strong>Duration:</strong> ${movie.duration}</span>
+                        <span><strong>Category:</strong> ${movie.category.toUpperCase()}</span>
+                    </div>
+                    <p>${movie.description}</p>
+                    <div style="margin-top:30px;">
+                        <button class="continue-btn" id="watchMovieBtn" style="margin-bottom:15px;">
+                            <i class="fas fa-play"></i> Watch Now
+                        </button>
+                        <button class="view-btn" style="width:100%;">
+                            <i class="fas fa-plus"></i> Add to Favorites
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listener to watch button
+            const watchBtn = document.getElementById('watchMovieBtn');
+            watchBtn.addEventListener('click', () => {
+                window.open(movie.link, '_blank');
+            });
+            
+            movieModal.classList.add('active');
+        }
+
+        // Load movies from localStorage on startup
+        function loadMoviesFromStorage() {
+            const storedMovies = localStorage.getItem('darkx-movies');
+            if (storedMovies) {
+                MOVIES = JSON.parse(storedMovies);
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMoviesFromStorage();
+            initApp();
+        });
+    </script>
+</body>
+  </html>
